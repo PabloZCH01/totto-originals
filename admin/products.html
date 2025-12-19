@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Panel de Administración | TOTTO ORIGINALS</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-shopping-bag"></i>
+                <span>TOTTO ORIGINALS</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="products.html" class="nav-item active">
+                <i class="fas fa-box"></i>
+                <span>Productos</span>
+            </a>
+            <a href="categories.html" class="nav-item">
+                <i class="fas fa-layer-group"></i>
+                <span>Categorías</span>
+            </a>
+            <a href="brands.html" class="nav-item">
+                <i class="fas fa-tags"></i>
+                <span>Marcas</span>
+            </a>
+            <a href="orders.html" class="nav-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Pedidos</span>
+                <span class="nav-badge" id="pendingOrdersCount">0</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="../index.html" class="nav-item" target="_blank">
+                <i class="fas fa-store"></i>
+                <span>Ver Tienda</span>
+            </a>
+            <a href="#" class="nav-item logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Cerrar Sesión</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Productos</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn-primary" id="addProductBtn">
+                    <i class="fas fa-plus"></i> Nuevo Producto
+                </button>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="admin-content">
+            <!-- Filters -->
+            <div class="filters-bar">
+                <div class="search-filter">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchProducts" placeholder="Buscar productos...">
+                </div>
+                <select id="filterCategory" class="filter-select">
+                    <option value="">Todas las categorías</option>
+                </select>
+                <select id="filterBrand" class="filter-select">
+                    <option value="">Todas las marcas</option>
+                </select>
+                <select id="filterStock" class="filter-select">
+                    <option value="">Todo el stock</option>
+                    <option value="low">Stock bajo (&lt; 10)</option>
+                    <option value="out">Sin stock</option>
+                </select>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Marca</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTable">
+                        <!-- Productos se cargan dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state-container" id="emptyState" style="display: none;">
+                <i class="fas fa-box-open"></i>
+                <h3>No hay productos</h3>
+                <p>Agrega tu primer producto para comenzar</p>
+                <button class="btn-primary" id="addFirstProduct">
+                    <i class="fas fa-plus"></i> Agregar Producto
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Producto -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content admin-modal">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fas fa-box"></i> Nuevo Producto</h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Nombre del producto *</label>
+                            <input type="text" id="productName" required placeholder="Ej: Nike Air Max 270">
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">Precio (S/) *</label>
+                            <input type="number" id="productPrice" required min="0" step="0.01" placeholder="Ej: 450.00">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productCategory">Categoría *</label>
+                            <select id="productCategory" required>
+                                <option value="">Seleccionar...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="productBrand">Marca *</label>
+                            <select id="productBrand" required>
+                                <option value="">Seleccionar...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productStock">Stock disponible *</label>
+                            <input type="number" id="productStock" required min="0" placeholder="Ej: 25">
+                        </div>
+                        <div class="form-group">
+                            <label for="productStatus">Estado</label>
+                            <select id="productStatus">
+                                <option value="true">Activo</option>
+                                <option value="false">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productImage">URL de imagen *</label>
+                        <input type="url" id="productImage" required placeholder="https://ejemplo.com/imagen.jpg">
+                        <div class="image-preview" id="imagePreview">
+                            <img src="" alt="Preview">
+                            <span>Vista previa de imagen</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productDescription">Descripción</label>
+                        <textarea id="productDescription" rows="3" placeholder="Describe el producto..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tallas disponibles</label>
+                        <div class="sizes-checkboxes" id="sizesCheckboxes">
+                            <!-- Tallas se generan dinámicamente -->
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelBtn">Cancelar</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Guardar Producto
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación de eliminación -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-content confirm-modal">
+            <div class="confirm-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2>¿Eliminar producto?</h2>
+            <p>Esta acción no se puede deshacer. El producto será eliminado permanentemente.</p>
+            <div class="confirm-actions">
+                <button class="btn-secondary" id="cancelDelete">Cancelar</button>
+                <button class="btn-danger" id="confirmDelete">
+                    <i class="fas fa-trash"></i> Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="js/admin-common.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

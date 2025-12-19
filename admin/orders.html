@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - Panel de Administración | TOTTO ORIGINALS</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-shopping-bag"></i>
+                <span>TOTTO ORIGINALS</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="products.html" class="nav-item">
+                <i class="fas fa-box"></i>
+                <span>Productos</span>
+            </a>
+            <a href="categories.html" class="nav-item">
+                <i class="fas fa-layer-group"></i>
+                <span>Categorías</span>
+            </a>
+            <a href="brands.html" class="nav-item">
+                <i class="fas fa-tags"></i>
+                <span>Marcas</span>
+            </a>
+            <a href="orders.html" class="nav-item active">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Pedidos</span>
+                <span class="nav-badge" id="pendingOrdersCount">0</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="../index.html" class="nav-item" target="_blank">
+                <i class="fas fa-store"></i>
+                <span>Ver Tienda</span>
+            </a>
+            <a href="#" class="nav-item logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Cerrar Sesión</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Pedidos</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn-secondary" id="refreshOrders">
+                    <i class="fas fa-sync-alt"></i> Actualizar
+                </button>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="admin-content">
+            <!-- Order Stats -->
+            <div class="order-stats">
+                <div class="order-stat-card pending">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3 id="statPending">0</h3>
+                        <p>Pendientes</p>
+                    </div>
+                </div>
+                <div class="order-stat-card confirmed">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h3 id="statConfirmed">0</h3>
+                        <p>Confirmados</p>
+                    </div>
+                </div>
+                <div class="order-stat-card processing">
+                    <i class="fas fa-box"></i>
+                    <div>
+                        <h3 id="statProcessing">0</h3>
+                        <p>En preparación</p>
+                    </div>
+                </div>
+                <div class="order-stat-card shipped">
+                    <i class="fas fa-truck"></i>
+                    <div>
+                        <h3 id="statShipped">0</h3>
+                        <p>Enviados</p>
+                    </div>
+                </div>
+                <div class="order-stat-card delivered">
+                    <i class="fas fa-check-double"></i>
+                    <div>
+                        <h3 id="statDelivered">0</h3>
+                        <p>Entregados</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <div class="search-filter">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchOrders" placeholder="Buscar por código o cliente...">
+                </div>
+                <select id="filterStatus" class="filter-select">
+                    <option value="">Todos los estados</option>
+                    <option value="pending">Pendiente</option>
+                    <option value="confirmed">Confirmado</option>
+                    <option value="processing">En preparación</option>
+                    <option value="shipped">Enviado</option>
+                    <option value="delivered">Entregado</option>
+                    <option value="cancelled">Cancelado</option>
+                </select>
+                <input type="date" id="filterDate" class="filter-select">
+            </div>
+
+            <!-- Orders Table -->
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Cliente</th>
+                            <th>Teléfono</th>
+                            <th>Dirección</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable">
+                        <!-- Pedidos se cargan dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state-container" id="emptyState" style="display: none;">
+                <i class="fas fa-inbox"></i>
+                <h3>No hay pedidos</h3>
+                <p>Los pedidos de tus clientes aparecerán aquí</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Detalle de Pedido -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-content admin-modal order-detail-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-clipboard-list"></i> Detalle del Pedido</h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="order-detail-grid">
+                    <div class="order-info-section">
+                        <h3><i class="fas fa-info-circle"></i> Información del Pedido</h3>
+                        <div class="order-info-item">
+                            <label>Código:</label>
+                            <span id="orderCode">-</span>
+                        </div>
+                        <div class="order-info-item">
+                            <label>Fecha:</label>
+                            <span id="orderDate">-</span>
+                        </div>
+                        <div class="order-info-item">
+                            <label>Estado:</label>
+                            <select id="orderStatus" class="status-select">
+                                <option value="pending">Pendiente</option>
+                                <option value="confirmed">Confirmado</option>
+                                <option value="processing">En preparación</option>
+                                <option value="shipped">Enviado</option>
+                                <option value="delivered">Entregado</option>
+                                <option value="cancelled">Cancelado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="order-info-section">
+                        <h3><i class="fas fa-user"></i> Datos del Cliente</h3>
+                        <div class="order-info-item">
+                            <label>Nombre:</label>
+                            <span id="customerName">-</span>
+                        </div>
+                        <div class="order-info-item">
+                            <label>DNI:</label>
+                            <span id="customerDNI">-</span>
+                        </div>
+                        <div class="order-info-item">
+                            <label>Teléfono:</label>
+                            <span id="customerPhone">-</span>
+                            <a href="#" class="whatsapp-link" id="whatsappLink" target="_blank">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                        <div class="order-info-item">
+                            <label>Email:</label>
+                            <span id="customerEmail">-</span>
+                        </div>
+                    </div>
+
+                    <div class="order-info-section full-width">
+                        <h3><i class="fas fa-map-marker-alt"></i> Dirección de Envío</h3>
+                        <div class="order-info-item">
+                            <label>Dirección:</label>
+                            <span id="customerAddress">-</span>
+                        </div>
+                        <div class="order-info-item">
+                            <label>Distrito:</label>
+                            <span id="customerDistrict">-</span>
+                        </div>
+                        <div class="order-info-item">
+                            <label>Departamento:</label>
+                            <span id="customerDepartment">-</span>
+                        </div>
+                        <div class="order-info-item">
+                            <label>Referencia:</label>
+                            <span id="customerReference">-</span>
+                        </div>
+                    </div>
+
+                    <div class="order-info-section full-width">
+                        <h3><i class="fas fa-shopping-bag"></i> Productos</h3>
+                        <div class="order-products-list" id="orderProducts">
+                            <!-- Productos del pedido -->
+                        </div>
+                        <div class="order-total">
+                            <span>Total:</span>
+                            <strong id="orderTotal">S/ 0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="order-info-section full-width" id="orderNotesSection">
+                        <h3><i class="fas fa-sticky-note"></i> Notas</h3>
+                        <p id="orderNotes">-</p>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="closeOrderModal">Cerrar</button>
+                    <button type="button" class="btn-primary" id="updateOrderStatus">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="js/admin-common.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>

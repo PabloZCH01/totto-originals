@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOTTO ORIGINALS - Tu estilo, nuestra pasión</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Partículas de fondo animadas -->
+    <div class="particles-bg" id="particles"></div>
+
+    <!-- Barra superior promocional -->
+    <div class="promo-bar">
+        <div class="promo-content">
+            <span>🔥 SOMOS LA #1 EN EL PERÚ</span>
+            <span class="separator">•</span>
+            <span>🚚 ENVÍOS A TODO EL PAÍS</span>
+            <span class="separator">•</span>
+            <span>💳 PAGA EN CUOTAS SIN INTERÉS</span>
+        </div>
+    </div>
+
+    <!-- Header principal -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>TOTTO ORIGINALS</h1>
+                    <p>Tu estilo, nuestra pasión</p>
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#" class="nav-link active" data-section="home">
+                    <i class="fas fa-home"></i> Inicio
+                </a>
+                <a href="#catalogo" class="nav-link" data-section="catalog">
+                    <i class="fas fa-th-large"></i> Catálogo
+                </a>
+                <a href="#" class="nav-link" id="trackOrderBtn">
+                    <i class="fas fa-truck"></i> Seguir Pedido
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar productos...">
+                </div>
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <a href="admin/login.html" class="admin-link" title="Panel de Administración">
+                    <i class="fas fa-user-shield"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">Nueva Colección 2025</span>
+                <h2>Descubre el <span class="gradient-text">Estilo Urbano</span></h2>
+                <p>Las mejores marcas al mejor precio. Nike, Adidas, Puma y más.</p>
+                <div class="hero-buttons">
+                    <a href="#catalogo" class="btn-primary">
+                        <i class="fas fa-shopping-bag"></i> Ver Catálogo
+                    </a>
+                    <a href="#ofertas" class="btn-secondary">
+                        <i class="fas fa-fire"></i> Ofertas
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card card-1">
+                    <i class="fas fa-star"></i> +5000 Clientes
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-truck"></i> Envío Gratis
+                </div>
+                <div class="floating-shoe">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Zapatilla destacada">
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,60 C360,120 1080,0 1440,60 L1440,120 L0,120 Z" fill="#f8fafc"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Marcas destacadas -->
+    <section class="brands-section">
+        <div class="brands-container">
+            <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike"></div>
+            <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Adidas"></div>
+            <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Puma_complete_logo.svg" alt="Puma"></div>
+            <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Reebok_2019_logo.svg" alt="Reebok"></div>
+            <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ea/New_Balance_logo.svg" alt="New Balance"></div>
+        </div>
+    </section>
+
+    <!-- Sección principal del catálogo -->
+    <section class="catalog-section" id="catalogo">
+        <div class="catalog-header">
+            <h2><i class="fas fa-fire"></i> Nuestro Catálogo</h2>
+            <p>Encuentra el calzado perfecto para ti</p>
+        </div>
+
+        <!-- Filtros modernos -->
+        <div class="filters-container">
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label><i class="fas fa-layer-group"></i> Categoría</label>
+                    <select id="filterCategory">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label><i class="fas fa-tags"></i> Marca</label>
+                    <select id="filterBrand">
+                        <option value="">Todas las marcas</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label><i class="fas fa-sort"></i> Ordenar</label>
+                    <select id="filterSort">
+                        <option value="newest">Más recientes</option>
+                        <option value="price-low">Menor precio</option>
+                        <option value="price-high">Mayor precio</option>
+                        <option value="name">Nombre A-Z</option>
+                    </select>
+                </div>
+                <button class="btn-clear-filters" id="clearFilters">
+                    <i class="fas fa-times"></i> Limpiar
+                </button>
+            </div>
+        </div>
+
+        <!-- Contador de productos -->
+        <div class="products-count">
+            <span id="productsCount">0</span> productos disponibles
+        </div>
+
+        <!-- Grid de productos -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Los productos se cargan dinámicamente -->
+        </div>
+
+        <!-- Loading spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Cargando productos...</p>
+        </div>
+
+        <!-- Sin productos -->
+        <div class="no-products" id="noProducts" style="display: none;">
+            <i class="fas fa-box-open"></i>
+            <h3>No hay productos disponibles</h3>
+            <p>Intenta con otros filtros de búsqueda</p>
+        </div>
+    </section>
+
+    <!-- Modal de producto -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content product-modal">
+            <button class="modal-close" id="closeProductModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body">
+                <div class="product-modal-image">
+                    <img id="modalProductImage" src="" alt="Producto">
+                    <span class="product-badge" id="modalProductBadge">DISPONIBLE</span>
+                </div>
+                <div class="product-modal-info">
+                    <span class="product-brand" id="modalProductBrand">MARCA</span>
+                    <h2 id="modalProductName">Nombre del Producto</h2>
+                    <p class="product-description" id="modalProductDescription">Descripción del producto</p>
+                    
+                    <div class="product-price-section">
+                        <span class="price" id="modalProductPrice">S/ 0.00</span>
+                        <span class="stock-info" id="modalProductStock">
+                            <i class="fas fa-check-circle"></i> Stock disponible: 0 unidades
+                        </span>
+                    </div>
+
+                    <div class="product-options">
+                        <div class="size-selector">
+                            <label>Selecciona tu talla:</label>
+                            <div class="sizes-grid" id="modalSizesGrid">
+                                <!-- Tallas se cargan dinámicamente -->
+                            </div>
+                        </div>
+
+                        <div class="quantity-selector">
+                            <label>Cantidad:</label>
+                            <div class="quantity-controls">
+                                <button class="qty-btn minus" id="qtyMinus">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" id="modalQuantity" value="1" min="1">
+                                <button class="qty-btn plus" id="qtyPlus">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-add-cart" id="modalAddToCart">
+                        <i class="fas fa-shopping-cart"></i> Agregar al carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal del carrito -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-content cart-modal">
+            <div class="cart-header">
+                <h2><i class="fas fa-shopping-cart"></i> Tu Carrito</h2>
+                <button class="modal-close" id="closeCartModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-body" id="cartBody">
+                <!-- Items del carrito se cargan dinámicamente -->
+            </div>
+            <div class="cart-empty" id="cartEmpty">
+                <i class="fas fa-shopping-basket"></i>
+                <h3>Tu carrito está vacío</h3>
+                <p>¡Agrega productos para comenzar!</p>
+            </div>
+            <div class="cart-footer" id="cartFooter">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span class="total-amount" id="cartTotal">S/ 0.00</span>
+                </div>
+                <button class="btn-checkout" id="checkoutBtn">
+                    <i class="fas fa-credit-card"></i> Realizar Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de checkout -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-content checkout-modal">
+            <div class="checkout-header">
+                <h2><i class="fas fa-clipboard-list"></i> Finalizar Pedido</h2>
+                <button class="modal-close" id="closeCheckoutModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="checkout-body">
+                <form id="checkoutForm">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Datos Personales</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName">Nombre completo *</label>
+                                <input type="text" id="customerName" required placeholder="Ej: Juan Pérez">
+                            </div>
+                            <div class="form-group">
+                                <label for="customerDNI">DNI *</label>
+                                <input type="text" id="customerDNI" required placeholder="Ej: 12345678" maxlength="8">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerPhone">Teléfono / WhatsApp *</label>
+                                <input type="tel" id="customerPhone" required placeholder="Ej: 987654321">
+                            </div>
+                            <div class="form-group">
+                                <label for="customerEmail">Correo electrónico</label>
+                                <input type="email" id="customerEmail" placeholder="Ej: juan@email.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-map-marker-alt"></i> Dirección de Envío</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerDepartment">Departamento *</label>
+                                <select id="customerDepartment" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="Lima">Lima</option>
+                                    <option value="Arequipa">Arequipa</option>
+                                    <option value="Cusco">Cusco</option>
+                                    <option value="La Libertad">La Libertad</option>
+                                    <option value="Piura">Piura</option>
+                                    <option value="Lambayeque">Lambayeque</option>
+                                    <option value="Junín">Junín</option>
+                                    <option value="Ancash">Ancash</option>
+                                    <option value="Loreto">Loreto</option>
+                                    <option value="Callao">Callao</option>
+                                    <option value="Cajamarca">Cajamarca</option>
+                                    <option value="Puno">Puno</option>
+                                    <option value="Ica">Ica</option>
+                                    <option value="San Martín">San Martín</option>
+                                    <option value="Tacna">Tacna</option>
+                                    <option value="Huánuco">Huánuco</option>
+                                    <option value="Ayacucho">Ayacucho</option>
+                                    <option value="Ucayali">Ucayali</option>
+                                    <option value="Apurímac">Apurímac</option>
+                                    <option value="Amazonas">Amazonas</option>
+                                    <option value="Huancavelica">Huancavelica</option>
+                                    <option value="Tumbes">Tumbes</option>
+                                    <option value="Moquegua">Moquegua</option>
+                                    <option value="Pasco">Pasco</option>
+                                    <option value="Madre de Dios">Madre de Dios</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerDistrict">Distrito *</label>
+                                <input type="text" id="customerDistrict" required placeholder="Ej: San Isidro">
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="customerAddress">Dirección completa *</label>
+                            <input type="text" id="customerAddress" required placeholder="Ej: Av. Javier Prado 123, Dpto 4B">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="customerReference">Referencia</label>
+                            <input type="text" id="customerReference" placeholder="Ej: Cerca al parque principal">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-sticky-note"></i> Notas adicionales</h3>
+                        <div class="form-group full-width">
+                            <textarea id="customerNotes" rows="3" placeholder="Instrucciones especiales para tu pedido..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="order-summary">
+                        <h3><i class="fas fa-receipt"></i> Resumen del Pedido</h3>
+                        <div class="summary-items" id="summaryItems">
+                            <!-- Items del resumen -->
+                        </div>
+                        <div class="summary-total">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="summarySubtotal">S/ 0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Envío:</span>
+                                <span id="summaryShipping">Por confirmar</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="summaryTotal">S/ 0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit-order">
+                        <i class="fas fa-paper-plane"></i> Confirmar Pedido
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación de pedido -->
+    <div class="modal-overlay" id="orderConfirmModal">
+        <div class="modal-content order-confirm-modal">
+            <div class="success-animation">
+                <div class="checkmark-circle">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+            <h2>¡Pedido Realizado!</h2>
+            <p>Tu pedido ha sido registrado exitosamente.</p>
+            <div class="order-code">
+                <span>Código de seguimiento:</span>
+                <strong id="orderCode">TTO-000000</strong>
+            </div>
+            <p class="order-message">
+                Te contactaremos pronto por WhatsApp para coordinar el pago y envío.
+            </p>
+            <div class="order-actions">
+                <button class="btn-whatsapp" id="orderWhatsApp">
+                    <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+                </button>
+                <button class="btn-continue" id="continueShopping">
+                    <i class="fas fa-shopping-bag"></i> Seguir Comprando
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de seguimiento de pedido -->
+    <div class="modal-overlay" id="trackModal">
+        <div class="modal-content track-modal">
+            <div class="track-header">
+                <h2><i class="fas fa-truck"></i> Seguir mi Pedido</h2>
+                <button class="modal-close" id="closeTrackModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="track-body">
+                <div class="track-search">
+                    <input type="text" id="trackOrderCode" placeholder="Ingresa tu código de pedido (Ej: TTO-123456)">
+                    <button id="searchOrderBtn">
+                        <i class="fas fa-search"></i> Buscar
+                    </button>
+                </div>
+                <div class="track-result" id="trackResult" style="display: none;">
+                    <!-- Resultado de búsqueda -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>TOTTO ORIGINALS</span>
+                </div>
+                <p>Tu estilo, nuestra pasión. Las mejores zapatillas originales al mejor precio.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#" id="footerTrackOrder">Seguir Pedido</a></li>
+                    <li><a href="#">Términos y Condiciones</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-phone"></i> +51 987 654 321</li>
+                    <li><i class="fas fa-envelope"></i> ventas@tottooriginals.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lima, Perú</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Métodos de Pago</h4>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fas fa-money-bill-wave"></i>
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 TOTTO ORIGINALS. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

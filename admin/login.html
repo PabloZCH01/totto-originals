@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Panel de Administración | TOTTO ORIGINALS</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <h1>TOTTO ORIGINALS</h1>
+                <p>Panel de Administración</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> Correo electrónico
+                    </label>
+                    <input type="email" id="email" required placeholder="admin@tottooriginals.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Contraseña
+                    </label>
+                    <div class="password-input">
+                        <input type="password" id="password" required placeholder="••••••••">
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <a href="../index.html"><i class="fas fa-arrow-left"></i> Volver a la tienda</a>
+            </div>
+            
+            <!-- Demo credentials notice -->
+            <div class="demo-notice">
+                <p><strong>Modo Demo:</strong></p>
+                <p>Email: admin@demo.com</p>
+                <p>Contraseña: admin123</p>
+            </div>
+        </div>
+        
+        <div class="login-background">
+            <div class="bg-shape shape-1"></div>
+            <div class="bg-shape shape-2"></div>
+            <div class="bg-shape shape-3"></div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const password = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (password.type === 'password') {
+                password.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                password.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+
+        // Handle login form
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const btn = this.querySelector('button[type="submit"]');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Ingresando...';
+            
+            // Demo login check
+            if (email === 'admin@demo.com' && password === 'admin123') {
+                // Guardar sesión demo
+                sessionStorage.setItem('admin_logged', 'true');
+                sessionStorage.setItem('admin_email', email);
+                sessionStorage.setItem('admin_name', 'Administrador Demo');
+                
+                // Redirigir al dashboard
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+                return;
+            }
+            
+            // Si Supabase está configurado, intentar login real
+            if (CONFIG.SUPABASE.url !== 'TU_SUPABASE_URL') {
+                try {
+                    const response = await fetch(`${CONFIG.SUPABASE.url}/auth/v1/token?grant_type=password`, {
+                        method: 'POST',
+                        headers: {
+                            'apikey': CONFIG.SUPABASE.anonKey,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email, password })
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        sessionStorage.setItem('admin_logged', 'true');
+                        sessionStorage.setItem('admin_token', data.access_token);
+                        sessionStorage.setItem('admin_email', email);
+                        window.location.href = 'dashboard.html';
+                        return;
+                    }
+                } catch (error) {
+                    console.error('Error de login:', error);
+                }
+            }
+            
+            // Error de login
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Iniciar Sesión';
+            alert('Credenciales incorrectas. Intenta de nuevo.');
+        });
+    </script>
+</body>
+</html>
