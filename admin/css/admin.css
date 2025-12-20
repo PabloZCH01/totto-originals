@@ -1490,6 +1490,48 @@
     background: #128C7E;
 }
 
+/* Botón outline */
+.btn-outline {
+    padding: 12px 20px;
+    border: 2px solid var(--gray-300);
+    background: transparent;
+    color: var(--gray-700);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-normal);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: rgba(255, 107, 53, 0.05);
+}
+
+.btn-outline i {
+    font-size: 1rem;
+}
+
+#printOrderBtn:hover {
+    border-color: #3B82F6;
+    color: #3B82F6;
+    background: rgba(59, 130, 246, 0.05);
+}
+
+#downloadPdfBtn:hover {
+    border-color: #EF4444;
+    color: #EF4444;
+    background: rgba(239, 68, 68, 0.05);
+}
+
+#downloadPdfBtn i {
+    color: #EF4444;
+}
+
 @media (min-width: 768px) {
     .order-detail-grid {
         grid-template-columns: repeat(2, 1fr);
