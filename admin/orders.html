@@ -259,6 +259,12 @@
                 </div>
 
                 <div class="form-actions">
+                    <button type="button" class="btn-outline" id="printOrderBtn">
+                        <i class="fas fa-print"></i> Imprimir
+                    </button>
+                    <button type="button" class="btn-outline" id="downloadPdfBtn">
+                        <i class="fas fa-file-pdf"></i> Descargar PDF
+                    </button>
                     <button type="button" class="btn-secondary" id="closeOrderModal">Cerrar</button>
                     <button type="button" class="btn-primary" id="updateOrderStatus">
                         <i class="fas fa-save"></i> Guardar Cambios
@@ -271,6 +277,9 @@
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
+    <!-- Librería para PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
     <script src="../js/config.js"></script>
     <script src="../js/supabase-client.js"></script>
     <script src="js/admin-common.js"></script>
