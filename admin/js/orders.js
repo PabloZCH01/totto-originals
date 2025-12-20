@@ -387,6 +387,267 @@ function debounce(func, wait) {
     };
 }
 
+/**
+ * Imprimir pedido
+ */
+function printOrder() {
+    if (!currentOrderId) return;
+    
+    const order = orders.find(o => o.id == currentOrderId);
+    if (!order) return;
+    
+    const statusLabel = CONFIG.ORDER.statuses[order.estado]?.label || order.estado;
+    const items = order.items || [];
+    
+    // Crear contenido HTML para imprimir
+    const printContent = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Pedido ${order.codigo} - ${CONFIG.STORE.name}</title>
+            <style>
+                * { margin: 0; padding: 0; box-sizing: border-box; }
+                body { font-family: Arial, sans-serif; padding: 20px; color: #333; }
+                .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #FF6B35; padding-bottom: 20px; }
+                .header h1 { color: #FF6B35; font-size: 24px; margin-bottom: 5px; }
+                .header p { color: #666; }
+                .order-info { display: flex; justify-content: space-between; margin-bottom: 25px; }
+                .order-info div { flex: 1; }
+                .order-info h3 { font-size: 14px; color: #FF6B35; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+                .order-info p { font-size: 12px; margin-bottom: 5px; }
+                .order-info strong { color: #333; }
+                .products-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+                .products-table th { background: #1E3A5F; color: white; padding: 10px; text-align: left; font-size: 12px; }
+                .products-table td { padding: 10px; border-bottom: 1px solid #eee; font-size: 12px; }
+                .products-table .product-img { width: 50px; height: 50px; object-fit: contain; }
+                .total-row { background: #f5f5f5; font-weight: bold; }
+                .total-row td:last-child { color: #FF6B35; font-size: 16px; }
+                .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; color: #666; font-size: 11px; }
+                .status-badge { display: inline-block; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+                @media print { body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <h1>${CONFIG.STORE.name}</h1>
+                <p>${CONFIG.STORE.slogan || 'Tu estilo, nuestra pasión'}</p>
+            </div>
+            
+            <div class="order-info">
+                <div>
+                    <h3>📦 Información del Pedido</h3>
+                    <p><strong>Código:</strong> ${order.codigo}</p>
+                    <p><strong>Fecha:</strong> ${formatDate(order.created_at)}</p>
+                    <p><strong>Estado:</strong> ${statusLabel}</p>
+                </div>
+                <div>
+                    <h3>👤 Datos del Cliente</h3>
+                    <p><strong>Nombre:</strong> ${order.cliente_nombre || '-'}</p>
+                    <p><strong>Teléfono:</strong> ${order.cliente_telefono || '-'}</p>
+                    <p><strong>Email:</strong> ${order.cliente_email || '-'}</p>
+                </div>
+                <div>
+                    <h3>📍 Dirección de Envío</h3>
+                    <p>${order.direccion || 'No especificada'}</p>
+                </div>
+            </div>
+            
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Talla</th>
+                        <th>Cantidad</th>
+                        <th>Precio Unit.</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${items.map(item => `
+                        <tr>
+                            <td>${item.nombre || 'Producto'}</td>
+                            <td>${item.talla || '-'}</td>
+                            <td>${item.cantidad || 1}</td>
+                            <td>${formatPrice(item.precio || 0)}</td>
+                            <td>${formatPrice((item.precio || 0) * (item.cantidad || 1))}</td>
+                        </tr>
+                    `).join('')}
+                    <tr class="total-row">
+                        <td colspan="4" style="text-align: right;">TOTAL:</td>
+                        <td>${formatPrice(order.total)}</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            ${order.notas ? `<p><strong>Notas:</strong> ${order.notas}</p>` : ''}
+            
+            <div class="footer">
+                <p>${CONFIG.STORE.name} | ${CONFIG.STORE.phone || ''} | ${CONFIG.STORE.email || ''}</p>
+                <p>Impreso el ${new Date().toLocaleString('es-PE')}</p>
+            </div>
+        </body>
+        </html>
+    `;
+    
+    // Abrir ventana de impresión
+    const printWindow = window.open('', '_blank');
+    printWindow.document.write(printContent);
+    printWindow.document.close();
+    printWindow.focus();
+    
+    setTimeout(() => {
+        printWindow.print();
+        printWindow.close();
+    }, 250);
+}
+
+/**
+ * Descargar pedido como PDF
+ */
+function downloadOrderPdf() {
+    if (!currentOrderId) return;
+    
+    const order = orders.find(o => o.id == currentOrderId);
+    if (!order) return;
+    
+    // Verificar que jsPDF esté cargado
+    if (typeof jspdf === 'undefined' && typeof window.jspdf === 'undefined') {
+        showToast('Cargando generador de PDF...', 'warning');
+        setTimeout(downloadOrderPdf, 1000);
+        return;
+    }
+    
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    
+    const statusLabel = CONFIG.ORDER.statuses[order.estado]?.label || order.estado;
+    const items = order.items || [];
+    
+    // Configuración
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const margin = 20;
+    let y = 20;
+    
+    // Header
+    doc.setFillColor(255, 107, 53); // Naranja
+    doc.rect(0, 0, pageWidth, 35, 'F');
+    
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(20);
+    doc.setFont('helvetica', 'bold');
+    doc.text(CONFIG.STORE.name, pageWidth / 2, 15, { align: 'center' });
+    
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.text(CONFIG.STORE.slogan || 'Tu estilo, nuestra pasión', pageWidth / 2, 25, { align: 'center' });
+    
+    y = 50;
+    
+    // Información del pedido
+    doc.setTextColor(30, 58, 95); // Azul oscuro
+    doc.setFontSize(14);
+    doc.setFont('helvetica', 'bold');
+    doc.text(`PEDIDO: ${order.codigo}`, margin, y);
+    
+    y += 10;
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(100, 100, 100);
+    doc.text(`Fecha: ${formatDate(order.created_at)}`, margin, y);
+    doc.text(`Estado: ${statusLabel}`, pageWidth - margin - 40, y);
+    
+    // Línea separadora
+    y += 10;
+    doc.setDrawColor(200, 200, 200);
+    doc.line(margin, y, pageWidth - margin, y);
+    
+    // Datos del cliente
+    y += 15;
+    doc.setTextColor(255, 107, 53);
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'bold');
+    doc.text('DATOS DEL CLIENTE', margin, y);
+    
+    y += 8;
+    doc.setTextColor(60, 60, 60);
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`Nombre: ${order.cliente_nombre || '-'}`, margin, y);
+    y += 6;
+    doc.text(`Teléfono: ${order.cliente_telefono || '-'}`, margin, y);
+    y += 6;
+    doc.text(`Email: ${order.cliente_email || '-'}`, margin, y);
+    y += 6;
+    doc.text(`Dirección: ${order.direccion || 'No especificada'}`, margin, y);
+    
+    // Productos
+    y += 15;
+    doc.setTextColor(255, 107, 53);
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'bold');
+    doc.text('PRODUCTOS', margin, y);
+    
+    // Tabla de productos
+    y += 10;
+    doc.setFillColor(30, 58, 95);
+    doc.rect(margin, y - 5, pageWidth - (margin * 2), 8, 'F');
+    
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(9);
+    doc.text('Producto', margin + 2, y);
+    doc.text('Talla', margin + 80, y);
+    doc.text('Cant.', margin + 100, y);
+    doc.text('Precio', margin + 120, y);
+    doc.text('Subtotal', margin + 145, y);
+    
+    y += 8;
+    doc.setTextColor(60, 60, 60);
+    
+    items.forEach(item => {
+        const subtotal = (item.precio || 0) * (item.cantidad || 1);
+        doc.text((item.nombre || 'Producto').substring(0, 35), margin + 2, y);
+        doc.text(item.talla || '-', margin + 80, y);
+        doc.text(String(item.cantidad || 1), margin + 100, y);
+        doc.text(formatPrice(item.precio || 0), margin + 120, y);
+        doc.text(formatPrice(subtotal), margin + 145, y);
+        y += 7;
+    });
+    
+    // Total
+    y += 5;
+    doc.setDrawColor(200, 200, 200);
+    doc.line(margin + 100, y - 3, pageWidth - margin, y - 3);
+    
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(30, 58, 95);
+    doc.text('TOTAL:', margin + 120, y + 3);
+    doc.setTextColor(255, 107, 53);
+    doc.text(formatPrice(order.total), margin + 145, y + 3);
+    
+    // Notas
+    if (order.notas) {
+        y += 20;
+        doc.setTextColor(100, 100, 100);
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'italic');
+        doc.text(`Notas: ${order.notas}`, margin, y);
+    }
+    
+    // Footer
+    const footerY = doc.internal.pageSize.getHeight() - 15;
+    doc.setTextColor(150, 150, 150);
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`${CONFIG.STORE.name} | Generado el ${new Date().toLocaleString('es-PE')}`, pageWidth / 2, footerY, { align: 'center' });
+    
+    // Descargar
+    doc.save(`Pedido_${order.codigo}.pdf`);
+    showToast('PDF descargado correctamente', 'success');
+}
+
 // Exponer funciones globalmente
 window.viewOrder = viewOrder;
 window.sendWhatsApp = sendWhatsApp;
+window.printOrder = printOrder;
+window.downloadOrderPdf = downloadOrderPdf;
