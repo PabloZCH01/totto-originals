@@ -94,6 +94,10 @@ function setupEventListeners() {
     
     // Botón guardar cambios de estado
     document.getElementById('updateOrderStatus')?.addEventListener('click', handleUpdateStatus);
+    
+    // Botones de imprimir y descargar PDF
+    document.getElementById('printOrderBtn')?.addEventListener('click', printOrder);
+    document.getElementById('downloadPdfBtn')?.addEventListener('click', downloadOrderPdf);
 }
 
 /**
